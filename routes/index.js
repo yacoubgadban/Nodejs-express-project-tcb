@@ -156,7 +156,7 @@ router.post('/login',async(req,res)=>{
        return res.redirect('/login')
     }else{
         localStorage.remove('joiError')
-        const token =jwt.sign({user:user._id}, 'privateKey');  
+        const token =jwt.sign({user:user._id}, process.env.JWT_SECRET);  
         localStorage.set(user._id , token);
          res.redirect('/homepage/'+""+user._id+"")
 
@@ -251,7 +251,7 @@ router.post('/loginadmin',async(req, res)=>{
         let admin =await Admin.findOne({email})
         
         if(admin.password==req.body.password){
-            const adminToken =jwt.sign({admin:admin}, 'adminprivateKey'); 
+            const adminToken =jwt.sign({admin:admin}, process.env.JWT_ADMIN_SECRET); 
             localStorage.remove('joiErrorAdmin')
  
             localStorage.set('adminToken', adminToken);  
